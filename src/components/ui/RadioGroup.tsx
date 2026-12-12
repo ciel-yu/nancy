@@ -11,7 +11,8 @@ type RadioGroupProps = ComponentProps<typeof UiRadioGroup> & {
 
 export function RadioGroup({ className = '', children, ...props }: RadioGroupProps) {
   return (
-    <UiRadioGroup className={`flex flex-col gap-2 ${className}`} {...props}>
+    <UiRadioGroup className={`flex flex-col gap-0.5 ${className}`} {...props}>
+
       {children}
     </UiRadioGroup>
   )
@@ -25,7 +26,7 @@ type RadioProps = {
 
 export function Radio({ value, children, disabled }: RadioProps) {
   return (
-    <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-1 py-1 text-base text-foreground has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50">
+    <label className="flex min-h-8 cursor-pointer items-center gap-2 rounded-md py-0.5 text-base text-foreground has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50">
       <UiRadio
         value={value}
         disabled={disabled}
