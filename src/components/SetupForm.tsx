@@ -13,7 +13,7 @@ type SetupFormProps = {
 export function SetupForm({ config, onChange, onStart }: SetupFormProps) {
   return (
     <form
-      className="mx-auto flex w-full max-w-xl flex-col gap-6"
+      className="mx-auto flex w-full max-w-3xl flex-col gap-6"
       aria-labelledby="setup-title"
       onSubmit={(event) => {
         event.preventDefault()

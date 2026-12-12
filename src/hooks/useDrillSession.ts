@@ -91,21 +91,14 @@ function reducer(state: SessionState, action: Action): SessionState {
     }
     case 'SUBMIT': {
       if (state.screen !== 'practice') return state
-      const hasEmpty = state.problems.some((p) => {
-        const v = state.answers[p.id]
-        return v === undefined || v.trim() === ''
-      })
-      if (hasEmpty && !window.confirm('还有未作答题，确定交卷？')) {
-        return state
-      }
-      const finishedAt = Date.now()
       return {
         ...state,
-        finishedAt,
+        finishedAt: Date.now(),
         graded: grade(state.problems, state.answers),
         screen: 'results',
       }
     }
+
     case 'RESTART': {
       return {
         ...initialState,
@@ -157,8 +150,14 @@ export function useDrillSession() {
   }, [])
 
   const submit = useCallback(() => {
+    if (state.screen !== 'practice') return
+    const hasEmpty = state.problems.some((p) => {
+      const v = state.answers[p.id]
+      return v === undefined || v.trim() === ''
+    })
+    if (hasEmpty && !window.confirm('还有未作答题，确定交卷？')) return
     dispatch({ type: 'SUBMIT' })
-  }, [])
+  }, [state.screen, state.problems, state.answers])
 
   const restart = useCallback(() => {
     dispatch({ type: 'RESTART' })
