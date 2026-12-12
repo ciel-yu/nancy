@@ -17,8 +17,9 @@ export function ResultsView({ graded, elapsedLabel, onRetry, onRestart }: Result
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold text-[var(--fg)]">练习结果</h1>
-        <p className="text-[var(--muted)]">
+        <h1 className="text-3xl font-semibold text-foreground">练习结果</h1>
+        <p className="text-muted">
+
           正确 {correctCount}/{total} · 正确率 {rate.toFixed(1)}% · 总用时 {elapsedLabel}
         </p>
       </header>
@@ -34,10 +35,11 @@ export function ResultsView({ graded, elapsedLabel, onRetry, onRestart }: Result
         {graded.map((item, index) => (
           <li
             key={item.id}
-            className="rounded-md border border-[var(--border)] bg-[var(--surface)] p-4"
+            className="rounded-md border border-border bg-surface p-4"
           >
             <div className="mb-2 flex flex-wrap items-center gap-3">
-              <span className="text-sm text-[var(--muted)]">第 {index + 1} 题</span>
+              <span className="text-sm text-muted">第 {index + 1} 题</span>
+
               <Badge tone={item.correct ? 'success' : 'error'}>
                 {item.correct ? '对' : '错'}
               </Badge>
@@ -46,7 +48,8 @@ export function ResultsView({ graded, elapsedLabel, onRetry, onRestart }: Result
               {item.a} {item.op} {item.b} = {item.answer}
             </div>
             {!item.correct && (
-              <div className="mt-2 flex flex-col gap-1 text-sm text-[var(--muted)]">
+              <div className="mt-2 flex flex-col gap-1 text-sm text-muted">
+
                 <span>
                   你的答案：
                   {item.userAnswer === null ? '未作答' : item.userAnswer}

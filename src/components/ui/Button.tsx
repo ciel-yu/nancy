@@ -6,11 +6,10 @@ type ButtonProps = ComponentProps<typeof UiButton> & {
 }
 
 const variantClass: Record<NonNullable<ButtonProps['variant']>, string> = {
-  primary:
-    'bg-[var(--accent)] text-[var(--accent-fg)] hover:brightness-110 disabled:opacity-50',
+  primary: 'bg-primary text-on-primary hover:brightness-110 disabled:opacity-50',
   secondary:
-    'border border-[var(--border)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--bg)] disabled:opacity-50',
-  ghost: 'text-[var(--fg)] hover:bg-[var(--bg)] disabled:opacity-50',
+    'border border-border bg-surface text-foreground hover:bg-background disabled:opacity-50',
+  ghost: 'text-foreground hover:bg-background disabled:opacity-50',
 }
 
 export function Button({
@@ -22,7 +21,8 @@ export function Button({
   return (
     <UiButton
       type={type}
-      className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2 text-base font-medium transition-[filter,background-color] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${variantClass[variant]} ${className}`}
+      className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2 text-base font-medium transition-[filter,background-color] duration-[120ms] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${variantClass[variant]} ${className}`}
+
       {...props}
     />
   )

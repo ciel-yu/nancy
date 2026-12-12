@@ -25,13 +25,13 @@ type RadioProps = {
 
 export function Radio({ value, children, disabled }: RadioProps) {
   return (
-    <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-1 py-1 text-base text-[var(--fg)] has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50">
+    <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-1 py-1 text-base text-foreground has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50">
       <UiRadio
         value={value}
         disabled={disabled}
-        className="inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] data-checked:border-[var(--accent)] data-checked:bg-[var(--accent)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        className="inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-border bg-surface data-checked:border-primary data-checked:bg-primary focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <RadioIndicator className="size-2 rounded-full bg-[var(--accent-fg)]" />
+        <RadioIndicator className="size-2 rounded-full bg-on-primary" />
       </UiRadio>
       <span>{children}</span>
     </label>

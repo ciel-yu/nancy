@@ -45,11 +45,12 @@ export function FocusProblem({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="text-sm text-[var(--muted)]">
+      <div className="text-sm text-muted">
         第 {focusIndex + 1} / {problems.length} 题
       </div>
 
-      <div className="rounded-md border border-[var(--border)] bg-[var(--surface)] p-6">
+      <div className="rounded-md border border-border bg-surface p-6">
+
         {formMode === 'vertical' ? (
           <VerticalProblem
             problem={problem}

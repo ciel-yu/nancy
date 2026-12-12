@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "design:lint": "designmd lint DESIGN.md",
+    "design:export": "designmd export --format css-tailwind DESIGN.md > src/styles/theme.css",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -18,6 +20,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@google/design.md": "^0.5.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

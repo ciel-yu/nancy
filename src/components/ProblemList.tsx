@@ -17,9 +17,10 @@ export function ProblemList({ problems, answers, formMode, onAnswer }: ProblemLi
         return (
           <li
             key={problem.id}
-            className="rounded-md border border-[var(--border)] bg-[var(--surface)] p-4"
+            className="rounded-md border border-border bg-surface p-4"
           >
-            <div className="mb-2 text-sm text-[var(--muted)]">第 {index + 1} 题</div>
+            <div className="mb-2 text-sm text-muted">第 {index + 1} 题</div>
+
             {formMode === 'vertical' ? (
               <VerticalProblem
                 problem={problem}

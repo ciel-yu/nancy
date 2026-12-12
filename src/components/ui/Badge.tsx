@@ -6,8 +6,8 @@ type BadgeProps = {
 export function Badge({ tone, children }: BadgeProps) {
   const toneClass =
     tone === 'success'
-      ? 'bg-[color-mix(in_srgb,var(--success)_15%,white)] text-[var(--success)]'
-      : 'bg-[color-mix(in_srgb,var(--error)_15%,white)] text-[var(--error)]'
+      ? 'bg-success-container text-success'
+      : 'bg-error-container text-error'
 
   return (
     <span

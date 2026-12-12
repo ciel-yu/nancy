@@ -23,7 +23,7 @@ export function VerticalProblem({
   return (
     <div className="inline-flex flex-col items-end gap-1 font-mono text-xl tabular-nums">
       <div className="px-2">{problem.a}</div>
-      <div className="flex w-full items-center justify-between gap-4 border-b border-[var(--fg)] px-2 pb-1">
+      <div className="flex w-full items-center justify-between gap-4 border-b border-foreground px-2 pb-1">
         <span aria-hidden="true">{problem.op}</span>
         <span>{problem.b}</span>
       </div>

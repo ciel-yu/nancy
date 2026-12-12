@@ -20,7 +20,7 @@ export function SetupForm({ config, onChange, onStart }: SetupFormProps) {
         onStart()
       }}
     >
-      <h1 id="setup-title" className="text-3xl font-semibold text-[var(--fg)]">
+      <h1 id="setup-title" className="text-3xl font-semibold text-foreground">
         三位数加减法练习
       </h1>
 

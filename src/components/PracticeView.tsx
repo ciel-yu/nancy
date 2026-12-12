@@ -28,14 +28,15 @@ export function PracticeView({
 }: PracticeViewProps) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg)]/95 px-1 py-3 backdrop-blur">
-        <div className="flex flex-wrap gap-4 text-sm text-[var(--muted)]">
+      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background/95 px-1 py-3 backdrop-blur">
+        <div className="flex flex-wrap gap-4 text-sm text-muted">
           <span>
-            已用时 <span className="font-mono text-[var(--fg)]">{elapsedLabel}</span>
+            已用时 <span className="font-mono text-foreground">{elapsedLabel}</span>
           </span>
           <span>
             已填/总题{' '}
-            <span className="font-mono text-[var(--fg)]">
+            <span className="font-mono text-foreground">
+
               {filledCount}/{problems.length}
             </span>
           </span>
