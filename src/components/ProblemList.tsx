@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import type { FormMode, Problem } from '@/lib/types'
+import { answerInputCh } from '@/lib/format'
 import { TextInput } from '@/components/ui/TextInput'
 import { VerticalProblem } from '@/components/VerticalProblem'
 
@@ -48,7 +49,8 @@ export function ProblemList({ problems, answers, formMode, onAnswer }: ProblemLi
                   value={value}
                   onValueChange={(next) => onAnswer(problem.id, next)}
                   aria-label={`第 ${index + 1} 题答案`}
-                  className="w-28 font-mono text-mono"
+                  className="font-mono text-mono"
+                  style={{ width: `${answerInputCh(problem)}ch` }}
                   enterKeyHint="next"
                   onKeyDown={(event) => {
                     if (event.key !== 'Enter' || event.nativeEvent.isComposing) return

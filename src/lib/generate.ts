@@ -1,8 +1,11 @@
 import type { CarryMode, DrillConfig, GradedItem, OpMode, Problem } from './types'
 
-const MIN = 100
-const MAX = 999
 const MAX_ATTEMPTS = 500
+
+function digitRange(digits: number): { min: number; max: number } {
+  const n = Math.min(4, Math.max(1, Math.trunc(digits) || 1))
+  return { min: n === 1 ? 1 : 10 ** (n - 1), max: 10 ** n - 1 }
+}
 
 function randInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min
@@ -17,7 +20,7 @@ function pickOp(opMode: OpMode): '+' | '-' {
 export function hasCarryOrBorrow(a: number, b: number, op: '+' | '-'): boolean {
   let aa = a
   let bb = b
-  for (let i = 0; i < 3; i++) {
+  while (aa > 0 || bb > 0) {
     const da = aa % 10
     const db = bb % 10
     if (op === '+') {
@@ -48,15 +51,33 @@ function makeId(index: number, a: number, op: '+' | '-', b: number): string {
   return `p-${index}-${a}${op}${b}`
 }
 
-function samplePair(op: '+' | '-', carryMode: CarryMode): { a: number; b: number } | null {
-  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    let a = randInt(MIN, MAX)
-    let b = randInt(MIN, MAX)
-    if (op === '-' && a < b) {
-      const tmp = a
-      a = b
-      b = tmp
+function samplePair(
+  op: '+' | '-',
+  carryMode: CarryMode,
+  digitsA: number,
+  digitsB: number,
+  warnState: { warned: boolean },
+): { a: number; b: number } | null {
+  let aDigits = digitsA
+  let bDigits = digitsB
+  if (op === '-' && aDigits < bDigits) {
+    aDigits = digitsB
+    bDigits = digitsA
+    if (!warnState.warned) {
+      console.warn(
+        'generateProblems: sampled aDigits < bDigits for subtraction; swapping digit roles for minuend/subtrahend',
+      )
+      warnState.warned = true
     }
+  }
+
+  const aRange = digitRange(aDigits)
+  const bRange = digitRange(bDigits)
+
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const a = randInt(aRange.min, aRange.max)
+    const b = randInt(bRange.min, bRange.max)
+    if (op === '-' && a < b) continue
     if (matchesCarry(a, b, op, carryMode)) {
       return { a, b }
     }
@@ -64,26 +85,52 @@ function samplePair(op: '+' | '-', carryMode: CarryMode): { a: number; b: number
   return null
 }
 
-function buildProblem(index: number, opMode: OpMode, carryMode: CarryMode): Problem {
+function buildProblem(
+  index: number,
+  opMode: OpMode,
+  carryMode: CarryMode,
+  digitsAMin: number,
+  digitsAMax: number,
+  digitsBMin: number,
+  digitsBMax: number,
+  warnState: { warned: boolean },
+): Problem {
   const preferredOp = pickOp(opMode)
   let op = preferredOp
   let mode = carryMode
-  let pair = samplePair(op, mode)
+  const digitsA = randInt(digitsAMin, digitsAMax)
+  const digitsB = randInt(digitsBMin, digitsBMax)
+  let pair = samplePair(op, mode, digitsA, digitsB, warnState)
 
   if (!pair) {
     console.warn(`generateProblems: fallback to random after ${MAX_ATTEMPTS} attempts`)
     mode = 'random'
-    pair = samplePair(op, mode)
+    pair = samplePair(op, mode, digitsA, digitsB, warnState)
   }
 
   if (!pair) {
     op = preferredOp
-    let a = randInt(MIN, MAX)
-    let b = randInt(MIN, MAX)
-    if (op === '-' && a < b) {
-      const tmp = a
-      a = b
-      b = tmp
+    let aDigits = digitsA
+    let bDigits = digitsB
+    if (op === '-' && aDigits < bDigits) {
+      aDigits = digitsB
+      bDigits = digitsA
+      if (!warnState.warned) {
+        console.warn(
+          'generateProblems: sampled aDigits < bDigits for subtraction; swapping digit roles for minuend/subtrahend',
+        )
+        warnState.warned = true
+      }
+    }
+    const aRange = digitRange(aDigits)
+    const bRange = digitRange(bDigits)
+    let a = randInt(aRange.min, aRange.max)
+    let b = randInt(bRange.min, bRange.max)
+    if (op === '-') {
+      while (a < b) {
+        a = randInt(aRange.min, aRange.max)
+        b = randInt(bRange.min, bRange.max)
+      }
     }
     pair = { a, b }
   }
@@ -101,9 +148,21 @@ function buildProblem(index: number, opMode: OpMode, carryMode: CarryMode): Prob
 
 export function generateProblems(config: DrillConfig): Problem[] {
   const count = Math.min(1000, Math.max(10, config.count))
+  const warnState = { warned: false }
   const problems: Problem[] = []
   for (let i = 0; i < count; i++) {
-    problems.push(buildProblem(i, config.opMode, config.carryMode))
+    problems.push(
+      buildProblem(
+        i,
+        config.opMode,
+        config.carryMode,
+        config.digitsAMin,
+        config.digitsAMax,
+        config.digitsBMin,
+        config.digitsBMax,
+        warnState,
+      ),
+    )
   }
   return problems
 }

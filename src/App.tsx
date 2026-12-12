@@ -27,6 +27,7 @@ export default function App() {
           onAnswer={session.setAnswer}
           onFocusIndex={session.setFocusIndex}
           onSubmit={session.submit}
+          onAbort={session.restart}
         />
       )}
 

@@ -1,6 +1,7 @@
 import { Field, FieldDescription, FieldLabel } from '@ui-sdk/react/field'
 import { Separator } from '@ui-sdk/react/separator'
 import type { DrillConfig } from '@/lib/types'
+import { DigitRangePicker } from '@/components/DigitRangePicker'
 import { Button } from '@/components/ui/Button'
 import { Radio, RadioGroup } from '@/components/ui/RadioGroup'
 import { TextInput } from '@/components/ui/TextInput'
@@ -51,6 +52,34 @@ export function SetupForm({ config, onChange, onStart }: SetupFormProps) {
             10–1000
           </FieldDescription>
         </Field>
+
+        <div className="grid gap-6 sm:grid-cols-2">
+          <Field className="flex flex-col gap-2">
+            <FieldLabel className="text-label font-medium text-foreground">第一个数位数</FieldLabel>
+            <DigitRangePicker
+              min={config.digitsAMin}
+              max={config.digitsAMax}
+              aria-label="第一个数位数"
+              onChange={(digitsAMin, digitsAMax) => onChange({ digitsAMin, digitsAMax })}
+            />
+            <FieldDescription className="text-sm text-muted">
+              拖动两端选区间，如 1-2[3-4]
+            </FieldDescription>
+          </Field>
+
+          <Field className="flex flex-col gap-2">
+            <FieldLabel className="text-label font-medium text-foreground">第二个数位数</FieldLabel>
+            <DigitRangePicker
+              min={config.digitsBMin}
+              max={config.digitsBMax}
+              aria-label="第二个数位数"
+              onChange={(digitsBMin, digitsBMax) => onChange({ digitsBMin, digitsBMax })}
+            />
+            <FieldDescription className="text-sm text-muted">
+              拖动两端选区间，如 [1]-2-3-4
+            </FieldDescription>
+          </Field>
+        </div>
 
         <Separator className="h-px w-full bg-border" />
 

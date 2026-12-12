@@ -5,6 +5,10 @@ import type { DrillConfig, GradedItem, Problem, Screen } from '@/lib/types'
 
 export const DEFAULT_CONFIG: DrillConfig = {
   count: 50,
+  digitsAMin: 3,
+  digitsAMax: 3,
+  digitsBMin: 3,
+  digitsBMax: 3,
   opMode: 'mixed',
   carryMode: 'random',
   formMode: 'horizontal',
@@ -46,11 +50,30 @@ function clampCount(count: number): number {
   return Math.min(1000, Math.max(10, Math.trunc(count) || 10))
 }
 
+function clampDigits(n: number): number {
+  return Math.min(4, Math.max(1, Math.trunc(n) || 1))
+}
+
+function clampDigitBounds(min: number, max: number): { min: number; max: number } {
+  const lo = clampDigits(min)
+  const hi = clampDigits(max)
+  return lo <= hi ? { min: lo, max: hi } : { min: hi, max: lo }
+}
+
 function startWith(config: DrillConfig): Pick<
   SessionState,
   'screen' | 'config' | 'problems' | 'answers' | 'focusIndex' | 'startedAt' | 'finishedAt' | 'graded'
 > {
-  const nextConfig = { ...config, count: clampCount(config.count) }
+  const digitsA = clampDigitBounds(config.digitsAMin, config.digitsAMax)
+  const digitsB = clampDigitBounds(config.digitsBMin, config.digitsBMax)
+  const nextConfig = {
+    ...config,
+    count: clampCount(config.count),
+    digitsAMin: digitsA.min,
+    digitsAMax: digitsA.max,
+    digitsBMin: digitsB.min,
+    digitsBMax: digitsB.max,
+  }
   return {
     screen: 'practice',
     config: nextConfig,

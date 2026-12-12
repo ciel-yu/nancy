@@ -1,4 +1,5 @@
 import type { Problem } from '@/lib/types'
+import { answerInputCh } from '@/lib/format'
 import { TextInput } from '@/components/ui/TextInput'
 
 type VerticalProblemProps = {
@@ -20,8 +21,13 @@ export function VerticalProblem({
   onEnter,
   id,
 }: VerticalProblemProps) {
+  const widthCh = answerInputCh(problem)
+  const widthStyle = { width: `${widthCh}ch`, minWidth: `${widthCh}ch` }
   return (
-    <div className="inline-flex min-w-[8ch] flex-col items-end gap-1 font-mono text-mono tabular-nums">
+    <div
+      className="inline-flex flex-col items-end gap-1 font-mono text-mono tabular-nums"
+      style={{ minWidth: `${widthCh}ch` }}
+    >
       <div className="px-2 tracking-wide">{problem.a}</div>
       <div className="flex w-full items-center justify-between gap-4 border-b-2 border-foreground px-2 pb-1">
         <span aria-hidden="true">{problem.op}</span>
@@ -34,7 +40,8 @@ export function VerticalProblem({
         onValueChange={onChange}
         autoFocus={autoFocus}
         aria-label={`答案 ${problem.a} ${problem.op} ${problem.b}`}
-        className="mt-1 w-[8ch] text-right font-mono text-mono"
+        className="mt-1 text-right font-mono text-mono"
+        style={widthStyle}
         enterKeyHint="next"
         onKeyDown={(event) => {
           if (event.key !== 'Enter' || event.nativeEvent.isComposing) return

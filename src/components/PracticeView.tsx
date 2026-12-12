@@ -14,6 +14,7 @@ type PracticeViewProps = {
   onAnswer: (id: string, value: string) => void
   onFocusIndex: (index: number) => void
   onSubmit: () => void
+  onAbort: () => void
 }
 
 export function PracticeView({
@@ -26,6 +27,7 @@ export function PracticeView({
   onAnswer,
   onFocusIndex,
   onSubmit,
+  onAbort,
 }: PracticeViewProps) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
@@ -43,7 +45,12 @@ export function PracticeView({
               </span>
             </span>
           </div>
-          <Button onClick={onSubmit}>交卷</Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={onAbort}>
+              终止
+            </Button>
+            <Button onClick={onSubmit}>交卷</Button>
+          </div>
         </div>
         <ProgressBar
           value={filledCount}

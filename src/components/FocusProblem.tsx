@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { FormMode, Problem } from '@/lib/types'
+import { answerInputCh } from '@/lib/format'
 import { Button } from '@/components/ui/Button'
 import { TextInput } from '@/components/ui/TextInput'
 import { VerticalProblem } from '@/components/VerticalProblem'
@@ -78,7 +79,8 @@ export function FocusProblem({
               onValueChange={(next) => onAnswer(problem.id, next)}
               autoFocus
               aria-label={`第 ${focusIndex + 1} 题答案`}
-              className="w-36 font-mono text-xl sm:text-2xl"
+              className="font-mono text-xl sm:text-2xl"
+              style={{ width: `${answerInputCh(problem)}ch` }}
               enterKeyHint={isLast ? 'done' : 'next'}
               onKeyDown={(event) => {
                 if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
