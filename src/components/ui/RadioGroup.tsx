@@ -7,12 +7,22 @@ import type { ComponentProps, ReactNode } from 'react'
 
 type RadioGroupProps = ComponentProps<typeof UiRadioGroup> & {
   children: ReactNode
+  orientation?: 'vertical' | 'horizontal'
 }
 
-export function RadioGroup({ className = '', children, ...props }: RadioGroupProps) {
-  return (
-    <UiRadioGroup className={`flex flex-col gap-0.5 ${className}`} {...props}>
+export function RadioGroup({
+  className = '',
+  orientation = 'vertical',
+  children,
+  ...props
+}: RadioGroupProps) {
+  const layout =
+    orientation === 'horizontal'
+      ? 'flex flex-row flex-wrap gap-2'
+      : 'flex flex-col gap-2'
 
+  return (
+    <UiRadioGroup className={`${layout} ${className}`} {...props}>
       {children}
     </UiRadioGroup>
   )
@@ -26,7 +36,7 @@ type RadioProps = {
 
 export function Radio({ value, children, disabled }: RadioProps) {
   return (
-    <label className="flex min-h-8 cursor-pointer items-center gap-2 rounded-md py-0.5 text-base text-foreground has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50">
+    <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground transition-[background-color,border-color] duration-[120ms] hover:bg-background has-[[data-checked]]:border-primary has-[[data-checked]]:bg-background has-[[data-disabled]]:cursor-not-allowed has-[[data-disabled]]:opacity-50">
       <UiRadio
         value={value}
         disabled={disabled}

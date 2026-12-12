@@ -46,11 +46,14 @@ export function FocusProblem({
   return (
     <div className="flex flex-col gap-6">
       <div className="text-sm text-muted">
-        第 {focusIndex + 1} / {problems.length} 题
+        第{' '}
+        <span className="font-mono font-medium text-foreground">
+          {focusIndex + 1}
+        </span>{' '}
+        / {problems.length} 题
       </div>
 
-      <div className="rounded-md border border-border bg-surface p-6">
-
+      <div className="flex min-h-40 items-center justify-center rounded-md border border-border bg-surface p-6 sm:p-8">
         {formMode === 'vertical' ? (
           <VerticalProblem
             problem={problem}
@@ -60,11 +63,11 @@ export function FocusProblem({
               inputRef.current = el
             }}
             autoFocus
-            onEnter={goNext}
+            onEnter={() => goNext()}
           />
         ) : (
-          <div className="flex flex-wrap items-center gap-3 text-2xl tabular-nums">
-            <span className="font-mono">
+          <div className="flex flex-wrap items-center justify-center gap-3 font-mono text-2xl tabular-nums sm:text-3xl">
+            <span>
               {problem.a} {problem.op} {problem.b} =
             </span>
             <TextInput
@@ -75,13 +78,12 @@ export function FocusProblem({
               onValueChange={(next) => onAnswer(problem.id, next)}
               autoFocus
               aria-label={`第 ${focusIndex + 1} 题答案`}
-              className="w-32 font-mono text-xl"
+              className="w-36 font-mono text-xl sm:text-2xl"
               enterKeyHint={isLast ? 'done' : 'next'}
               onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  event.preventDefault()
-                  goNext()
-                }
+                if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+                event.preventDefault()
+                goNext()
               }}
             />
           </div>
@@ -96,7 +98,7 @@ export function FocusProblem({
         >
           上一题
         </Button>
-        <Button variant="secondary" onClick={goNext}>
+        <Button variant={isLast ? 'primary' : 'secondary'} onClick={goNext}>
           {isLast ? '交卷' : '下一题'}
         </Button>
       </div>

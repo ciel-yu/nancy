@@ -5,7 +5,11 @@
 @layer base {
   :root {
     color: var(--color-foreground);
-    background: var(--color-background);
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -20%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 70%, transparent), transparent 28rem);
+    background-attachment: fixed;
     font-family: var(--font-sans);
     font-synthesis: none;
     text-rendering: optimizeLegibility;

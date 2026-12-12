@@ -3,13 +3,13 @@ version: alpha
 name: Nancy Drill
 description: Visual system for the three-digit add/sub drill trainer.
 colors:
-  primary: "#0f766e"
+  primary: "#0d7377"
   on-primary: "#ffffff"
-  background: "#f7f5f1"
-  surface: "#ffffff"
-  foreground: "#1c1917"
-  muted: "#78716c"
-  border: "#d6d3d1"
+  background: "#eef2ef"
+  surface: "#fbfcfb"
+  foreground: "#15201c"
+  muted: "#5f6b66"
+  border: "#c5d0cb"
   success: "#146c34"
   success-container: "#e7f3ea"
   error: "#b91c1c"
@@ -23,9 +23,9 @@ typography:
     lineHeight: 1.5
   display:
     fontFamily: "Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-    fontSize: 1.875rem
+    fontSize: 2.25rem
     fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: 1.15
   body:
     fontFamily: "Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
     fontSize: 1rem
@@ -33,9 +33,9 @@ typography:
     lineHeight: 1.5
   mono:
     fontFamily: "ui-monospace, Consolas, monospace"
-    fontSize: 1.25rem
-    fontWeight: 400
-    lineHeight: 1.4
+    fontSize: 1.375rem
+    fontWeight: 500
+    lineHeight: 1.35
   label:
     fontFamily: "Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
     fontSize: 0.875rem
@@ -43,7 +43,7 @@ typography:
     lineHeight: 1.4
 rounded:
   sm: 4px
-  md: 8px
+  md: 10px
   full: 9999px
 spacing:
   xs: 4px
@@ -119,31 +119,31 @@ components:
 
 ## Overview
 
-Calm study desk: warm paper background, ink text, one teal accent for primary actions. Built for short math drills — high contrast, large tap targets, no decorative chrome.
+Quiet study desk: cool sage paper, deep ink, one teal accent for primary actions. Built for short math drills — high contrast, large tap targets, clear hierarchy, no decorative chrome.
 
 ## Colors
 
 - **primary / on-primary:** Teal CTA fill and its label.
-- **background:** Page canvas (`#f7f5f1`).
-- **surface:** Cards, inputs, sticky bars.
+- **background:** Page canvas (`#eef2ef`).
+- **surface:** Cards, inputs, sticky bars (`#fbfcfb`).
 - **foreground / muted / border:** Body text, secondary copy, hairlines.
 - **success* / error* / warning:** Results feedback only; never use for primary actions.
 
 ## Typography
 
-System CJK-capable sans for UI; `mono` for operands and elapsed time so digits align.
+System CJK-capable sans for UI; `mono` for operands and elapsed time so digits align. Display titles sit larger than body so setup and results read as distinct screens.
 
 ## Layout
 
-Single column, max content width about `48rem`. Prefer `spacing.md`/`lg` between sections. Controls are at least `48px` tall.
+Single column, max content width about `48rem`. Prefer `spacing.md`/`lg` between sections. Controls are at least `48px` tall. Group related setup fields; keep practice chrome compact and sticky.
 
 ## Shapes
 
-Default corners are `rounded.md` (`8px`). Radio dots use `rounded.full`.
+Default corners are `rounded.md` (`10px`). Radio dots use `rounded.full`.
 
 ## Motion & Micro-interaction
 
-Keep transitions short (`motion.control`). Prefer brightness or background shifts on hover; do not animate layout.
+Keep transitions short (`motion.control`). Prefer brightness or background shifts on hover; do not animate layout. Progress fill may move with the value.
 
 ## Components
 
@@ -151,6 +151,7 @@ Keep transitions short (`motion.control`). Prefer brightness or background shift
 - **Text input** — `text-input` in `src/components/ui/TextInput.tsx`
 - **Badges** — `badge-success`, `badge-error` in `src/components/ui/Badge.tsx`
 - **Cards / radios** — `card`, `radio` for list rows and setup options
+- **Progress** — practice fill meter in `src/components/ui/ProgressBar.tsx`
 
 ## Do's and Don'ts
 

@@ -7,7 +7,7 @@ type VerticalProblemProps = {
   onChange: (value: string) => void
   inputRef?: (el: HTMLInputElement | null) => void
   autoFocus?: boolean
-  onEnter?: () => void
+  onEnter?: (input: HTMLInputElement) => void
   id?: string
 }
 
@@ -21,11 +21,11 @@ export function VerticalProblem({
   id,
 }: VerticalProblemProps) {
   return (
-    <div className="inline-flex flex-col items-end gap-1 font-mono text-xl tabular-nums">
-      <div className="px-2">{problem.a}</div>
-      <div className="flex w-full items-center justify-between gap-4 border-b border-foreground px-2 pb-1">
+    <div className="inline-flex min-w-[8ch] flex-col items-end gap-1 font-mono text-mono tabular-nums">
+      <div className="px-2 tracking-wide">{problem.a}</div>
+      <div className="flex w-full items-center justify-between gap-4 border-b-2 border-foreground px-2 pb-1">
         <span aria-hidden="true">{problem.op}</span>
-        <span>{problem.b}</span>
+        <span className="tracking-wide">{problem.b}</span>
       </div>
       <TextInput
         id={id}
@@ -34,13 +34,12 @@ export function VerticalProblem({
         onValueChange={onChange}
         autoFocus={autoFocus}
         aria-label={`答案 ${problem.a} ${problem.op} ${problem.b}`}
-        className="mt-1 w-28 text-right font-mono"
+        className="mt-1 w-[8ch] text-right font-mono text-mono"
         enterKeyHint="next"
         onKeyDown={(event) => {
-          if (event.key === 'Enter') {
-            event.preventDefault()
-            onEnter?.()
-          }
+          if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+          event.preventDefault()
+          onEnter?.(event.currentTarget)
         }}
       />
     </div>
