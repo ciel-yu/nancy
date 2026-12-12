@@ -77,7 +77,7 @@ export function ResultsView({ graded, elapsedLabel, onRetry, onRestart }: Result
               </Badge>
             </div>
             <div className="font-mono text-lg tabular-nums">
-              {item.a} {item.op} {item.b} = {item.answer}
+              {item.a} {item.op} {item.b}
             </div>
             {!item.correct && (
               <div className="mt-2 flex flex-col gap-1 text-sm text-muted">
@@ -85,7 +85,9 @@ export function ResultsView({ graded, elapsedLabel, onRetry, onRestart }: Result
                   你的答案：
                   {item.userAnswer === null ? '未作答' : item.userAnswer}
                 </span>
-                <span>正确答案：{item.answer}</span>
+                {item.userAnswer !== null && (
+                  <span>正确答案：{item.answer}</span>
+                )}
               </div>
             )}
           </li>
