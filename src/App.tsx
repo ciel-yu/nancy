@@ -1,8 +1,43 @@
+import { PracticeView } from '@/components/PracticeView'
+import { ResultsView } from '@/components/ResultsView'
+import { SetupForm } from '@/components/SetupForm'
+import { useDrillSession } from '@/hooks/useDrillSession'
+
 export default function App() {
+  const session = useDrillSession()
+
   return (
-    <main className="mx-auto flex min-h-svh max-w-3xl flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold text-[var(--fg)]">三位数加减法练习</h1>
-      <p className="text-[var(--muted)]">脚手架就绪</p>
+    <main className="min-h-svh p-6">
+      {session.screen === 'setup' && (
+        <SetupForm
+          config={session.config}
+          onChange={session.updateConfig}
+          onStart={session.start}
+        />
+      )}
+
+      {session.screen === 'practice' && (
+        <PracticeView
+          config={session.config}
+          problems={session.problems}
+          answers={session.answers}
+          focusIndex={session.focusIndex}
+          filledCount={session.filledCount}
+          elapsedLabel={session.elapsedLabel}
+          onAnswer={session.setAnswer}
+          onFocusIndex={session.setFocusIndex}
+          onSubmit={session.submit}
+        />
+      )}
+
+      {session.screen === 'results' && session.graded && (
+        <ResultsView
+          graded={session.graded}
+          elapsedLabel={session.elapsedLabel}
+          onRetry={session.retrySameSettings}
+          onRestart={session.restart}
+        />
+      )}
     </main>
   )
 }
