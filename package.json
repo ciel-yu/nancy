@@ -7,8 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "check": "npm run lint && npm run design:lint && npm run design:check && npm run build",
     "design:lint": "designmd lint DESIGN.md",
-    "design:export": "designmd export --format css-tailwind DESIGN.md > src/styles/theme.css",
+    "design:check": "node scripts/theme.mjs",
+    "design:export": "node scripts/theme.mjs --write",
     "preview": "vite preview"
   },
   "dependencies": {

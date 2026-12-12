@@ -1,6 +1,6 @@
-# 三位数加减法练习 — 产品与技术规格
+# 三位数加减法练习 — 产品规格
 
-本文档描述当前实现的规范行为。实现以本文件与源码为准；视觉 token 见根目录 `DESIGN.md`。
+本文档定义产品行为与验收标准。改变产品规则时先更新本规格，再同步实现。
 
 ## 1. 产品范围
 
@@ -16,18 +16,9 @@
 | 界面文案 | 中文 |
 | 页面标题 | `三位数加减法练习` |
 
-## 2. 技术栈
+## 2. 技术与视觉约束
 
-| 层 | 选型 |
-| --- | --- |
-| 构建 | Vite + TypeScript |
-| UI | React 19 |
-| 行为原语 | `@ui-sdk/react` + `@ui-sdk/core`（无自带样式） |
-| 样式 | Tailwind CSS v4（`@tailwindcss/vite`） |
-| 视觉源 | `DESIGN.md` → `npm run design:export` → `src/styles/theme.css` |
-| 组件库 | 不使用 shadcn |
-
-路径别名：`@` → `./src`。
+技术配置与验证入口见[技术控制面](../CONTROL_PLANE.md)，视觉规范见 [DESIGN.md](../DESIGN.md)。
 
 ## 3. 屏幕与状态机
 
@@ -185,25 +176,15 @@ stateDiagram-v2
 
 秒向下取整；负输入按 0。
 
-## 9. UI 封装
+## 9. 控件与无障碍
 
-`src/components/ui/`（行为走 ui-sdk，样式走 DESIGN 导出的 theme utilities）：
-
-| 组件 | 用途 |
-| --- | --- |
-| `Button` | 开始 / 交卷 / 导航 / 再练（`primary` \| `secondary` \| `ghost`） |
-| `TextInput` | 答案与题量 |
-| `RadioGroup` / `Radio` | Setup 选项 |
-| `Badge` | 结果对/错（无 ui-sdk Badge 原语时用带 `role="status"` 的 `span`） |
-
-无障碍：保留 sdk 提供的键盘 / 焦点 / ARIA，不覆盖坏。
+开始、交卷、导航和再练使用按钮；题量与答案使用输入框；设置选项使用单选组。控件须支持键盘操作并保留焦点和无障碍语义，结果页的对错标记须能作为状态被读屏软件识别。
 
 ## 10. 非功能与验收要点
 
 | 项 | 期望 |
 | --- | --- |
-| `npm run build` | 通过 |
-| `npm run dev` | 可本地预览 |
+| 本地运行 | 可在浏览器中预览并完成一套练习 |
 | 默认开始 | 50 道混合、横式、列表 |
 | 部分作答交卷 | 出现 confirm；空题计错 |
 | 减法 + 必须借位 | `a >= b` 且抽查有借位 |
@@ -212,17 +193,15 @@ stateDiagram-v2
 | 返回设置 | 保留 config |
 | 再练一套 | 同设置、新题 |
 
-## 11. 相关文件
+## 11. 产品实现索引
 
 | 路径 | 角色 |
 | --- | --- |
-| `docs/SPEC.md` | 本规格 |
-| `DESIGN.md` | 视觉 token 与设计说明 |
-| `AGENTS.md` | Agent 必读约定（DESIGN / ui-sdk） |
-| `src/lib/types.ts` | 领域类型 |
-| `src/lib/generate.ts` | 生成与批改 |
-| `src/hooks/useDrillSession.ts` | 状态机 |
-| `src/components/*` | 三屏与 UI 封装 |
+| [src/lib/types.ts](../src/lib/types.ts) | 领域类型 |
+| [src/lib/generate.ts](../src/lib/generate.ts) | 生成与批改 |
+| [src/lib/format.ts](../src/lib/format.ts) | 时间格式 |
+| [src/hooks/useDrillSession.ts](../src/hooks/useDrillSession.ts) | 状态机 |
+| [src/components/](../src/components/) | 三屏与 UI 封装 |
 
 ## 12. 明确不做
 
